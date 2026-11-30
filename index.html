@@ -1160,18 +1160,18 @@ footer{
     bottom:24px;
     z-index:1001;
 
-    min-height:54px;
-    padding:0 20px;
+    min-height:62px;
+    padding:0 24px;
     border:1px solid rgba(255,255,255,.2);
     border-radius:999px;
 
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:12px;
 
     background:linear-gradient(135deg,#ff432b,#a81208);
     color:#fff;
-    font:600 14px 'Inter',Arial,sans-serif;
+    font:600 15px 'Inter',Arial,sans-serif;
     cursor:pointer;
     box-shadow:0 12px 36px rgba(0,0,0,.4),0 0 24px rgba(255,50,28,.25);
     transition:transform .2s ease,box-shadow .2s ease;
@@ -1196,12 +1196,12 @@ footer{
 #assistantPanel{
     position:fixed;
     right:24px;
-    bottom:92px;
+    bottom:104px;
     z-index:1001;
 
-    width:min(390px,calc(100vw - 32px));
-    height:min(570px,calc(100dvh - 120px));
-    min-height:390px;
+    width:min(460px,calc(100vw - 32px));
+    height:min(660px,calc(100dvh - 120px));
+    min-height:min(440px,calc(100dvh - 120px));
 
     display:flex;
     flex-direction:column;
@@ -1214,8 +1214,8 @@ footer{
 }
 
 .assistantHeader{
-    min-height:76px;
-    padding:15px 17px;
+    min-height:82px;
+    padding:16px 19px;
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -1231,8 +1231,8 @@ footer{
 }
 
 .assistantAvatar{
-    width:42px;
-    height:42px;
+    width:46px;
+    height:46px;
     display:grid;
     place-items:center;
     flex:none;
@@ -1243,7 +1243,7 @@ footer{
 }
 
 .assistantName{
-    font-size:14px;
+    font-size:16px;
     font-weight:700;
 }
 
@@ -1251,7 +1251,7 @@ footer{
     display:block;
     margin-top:4px;
     color:#aaa;
-    font-size:11px;
+    font-size:12px;
 }
 
 .assistantClose{
@@ -1273,20 +1273,20 @@ footer{
 #assistantMessages{
     flex:1;
     min-height:0;
-    padding:18px 15px;
+    padding:20px 18px;
     display:flex;
     flex-direction:column;
-    gap:12px;
+    gap:14px;
     overflow-y:auto;
     overscroll-behavior:contain;
 }
 
 .assistantMessage{
-    max-width:88%;
-    padding:11px 13px;
+    max-width:90%;
+    padding:13px 15px;
     border-radius:14px;
     color:#eee;
-    font-size:13px;
+    font-size:14px;
     line-height:1.55;
     overflow-wrap:anywhere;
     white-space:pre-wrap;
@@ -1310,20 +1310,20 @@ footer{
 }
 
 .assistantSuggestions{
-    padding:0 15px 12px;
+    padding:0 18px 14px;
     display:flex;
     flex-wrap:wrap;
-    gap:7px;
+    gap:8px;
 }
 
 .assistantSuggestions button{
-    min-height:32px;
-    padding:0 10px;
+    min-height:36px;
+    padding:0 12px;
     border:1px solid rgba(255,255,255,.12);
     border-radius:999px;
     background:#171717;
     color:#ddd;
-    font:500 11px 'Inter',Arial,sans-serif;
+    font:500 12px 'Inter',Arial,sans-serif;
     cursor:pointer;
 }
 
@@ -1343,13 +1343,13 @@ footer{
 .assistantForm input{
     width:100%;
     min-width:0;
-    height:43px;
-    padding:0 13px;
+    height:48px;
+    padding:0 15px;
     border:1px solid rgba(255,255,255,.12);
     border-radius:12px;
     background:#080808;
     color:#fff;
-    font:400 13px 'Inter',Arial,sans-serif;
+    font:400 14px 'Inter',Arial,sans-serif;
 }
 
 .assistantForm input::placeholder{
@@ -1357,8 +1357,8 @@ footer{
 }
 
 .assistantSend{
-    width:43px;
-    height:43px;
+    width:48px;
+    height:48px;
     flex:none;
     border:0;
     border-radius:12px;
@@ -1382,10 +1382,10 @@ footer{
 
     #assistantPanel{
         right:12px;
-        bottom:82px;
-        width:calc(100vw - 24px);
-        height:min(600px,calc(100dvh - 100px));
-        min-height:360px;
+        bottom:90px;
+        width:calc(100% - 24px);
+        height:min(640px,calc(100dvh - 104px));
+        min-height:min(400px,calc(100dvh - 104px));
     }
 }
 
