@@ -1150,6 +1150,245 @@ footer{
 
 }
 
+/* ==============================
+   ASSISTENTE DA LOJA
+============================== */
+
+#assistantLauncher{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:1001;
+
+    min-height:54px;
+    padding:0 20px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:999px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    background:linear-gradient(135deg,#ff432b,#a81208);
+    color:#fff;
+    font:600 14px 'Inter',Arial,sans-serif;
+    cursor:pointer;
+    box-shadow:0 12px 36px rgba(0,0,0,.4),0 0 24px rgba(255,50,28,.25);
+    transition:transform .2s ease,box-shadow .2s ease;
+}
+
+#assistantLauncher:hover{
+    transform:translateY(-3px);
+    box-shadow:0 16px 42px rgba(0,0,0,.45),0 0 30px rgba(255,50,28,.35);
+}
+
+#assistantLauncher:focus-visible,
+#assistantPanel button:focus-visible,
+#assistantPanel input:focus-visible{
+    outline:2px solid #ffb4a9;
+    outline-offset:3px;
+}
+
+#assistantPanel[hidden]{
+    display:none;
+}
+
+#assistantPanel{
+    position:fixed;
+    right:24px;
+    bottom:92px;
+    z-index:1001;
+
+    width:min(390px,calc(100vw - 32px));
+    height:min(570px,calc(100dvh - 120px));
+    min-height:390px;
+
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:18px;
+    background:#101010;
+    box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 30px rgba(255,50,28,.12);
+}
+
+.assistantHeader{
+    min-height:76px;
+    padding:15px 17px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    background:linear-gradient(120deg,#24100e,#15100f);
+    border-bottom:1px solid rgba(255,70,45,.2);
+}
+
+.assistantIdentity{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.assistantAvatar{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    flex:none;
+    border-radius:13px;
+    background:#ff432b;
+    font-size:19px;
+    font-weight:800;
+}
+
+.assistantName{
+    font-size:14px;
+    font-weight:700;
+}
+
+.assistantStatus{
+    display:block;
+    margin-top:4px;
+    color:#aaa;
+    font-size:11px;
+}
+
+.assistantClose{
+    width:36px;
+    height:36px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    color:#bbb;
+    font-size:21px;
+    cursor:pointer;
+}
+
+.assistantClose:hover{
+    background:rgba(255,255,255,.08);
+    color:#fff;
+}
+
+#assistantMessages{
+    flex:1;
+    min-height:0;
+    padding:18px 15px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+}
+
+.assistantMessage{
+    max-width:88%;
+    padding:11px 13px;
+    border-radius:14px;
+    color:#eee;
+    font-size:13px;
+    line-height:1.55;
+    overflow-wrap:anywhere;
+    white-space:pre-wrap;
+}
+
+.assistantMessage.assistant{
+    align-self:flex-start;
+    border:1px solid rgba(255,255,255,.08);
+    border-top-left-radius:5px;
+    background:#1b1b1b;
+}
+
+.assistantMessage.user{
+    align-self:flex-end;
+    border-top-right-radius:5px;
+    background:#a9271a;
+}
+
+.assistantMessage.pending{
+    color:#aaa;
+}
+
+.assistantSuggestions{
+    padding:0 15px 12px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+}
+
+.assistantSuggestions button{
+    min-height:32px;
+    padding:0 10px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:999px;
+    background:#171717;
+    color:#ddd;
+    font:500 11px 'Inter',Arial,sans-serif;
+    cursor:pointer;
+}
+
+.assistantSuggestions button:hover{
+    border-color:rgba(255,67,43,.65);
+    color:#ff9b8d;
+}
+
+.assistantForm{
+    padding:12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.assistantForm input{
+    width:100%;
+    min-width:0;
+    height:43px;
+    padding:0 13px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;
+    background:#080808;
+    color:#fff;
+    font:400 13px 'Inter',Arial,sans-serif;
+}
+
+.assistantForm input::placeholder{
+    color:#777;
+}
+
+.assistantSend{
+    width:43px;
+    height:43px;
+    flex:none;
+    border:0;
+    border-radius:12px;
+    background:#ff432b;
+    color:#fff;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.assistantSend:disabled,
+.assistantForm input:disabled{
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+@media(max-width:650px){
+    #assistantLauncher{
+        right:16px;
+        bottom:16px;
+    }
+
+    #assistantPanel{
+        right:12px;
+        bottom:82px;
+        width:calc(100vw - 24px);
+        height:min(600px,calc(100dvh - 100px));
+        min-height:360px;
+    }
+}
+
 </style>
 </head>
 
@@ -1678,6 +1917,40 @@ footer{
 </footer>
 
 
+<button id="assistantLauncher" type="button" aria-expanded="false" aria-controls="assistantPanel">
+    <span aria-hidden="true">✦</span>
+    Pergunte à Leko IA
+</button>
+
+<section id="assistantPanel" role="dialog" aria-modal="false" aria-labelledby="assistantTitle" hidden>
+    <div class="assistantHeader">
+        <div class="assistantIdentity">
+            <div class="assistantAvatar" aria-hidden="true">L</div>
+            <div>
+                <h2 class="assistantName" id="assistantTitle">Assistente da Mercearia</h2>
+                <span class="assistantStatus" id="assistantStatus">Atendimento da loja</span>
+            </div>
+        </div>
+        <button class="assistantClose" id="assistantClose" type="button" aria-label="Fechar assistente">×</button>
+    </div>
+
+    <div id="assistantMessages" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="assistantMessage assistant">Olá! Posso ajudar com informações sobre a Mercearia Guarani, nossos produtos e o frango assado de sábado.</div>
+    </div>
+
+    <div class="assistantSuggestions" aria-label="Perguntas sugeridas">
+        <button type="button" data-prompt="Qual é o horário de atendimento?">Horário</button>
+        <button type="button" data-prompt="O que vocês vendem?">Produtos</button>
+        <button type="button" data-prompt="Tem frango assado?">Frango assado</button>
+    </div>
+
+    <form class="assistantForm" id="assistantForm">
+        <input id="assistantInput" type="text" maxlength="500" autocomplete="off" placeholder="Escreva sua pergunta..." aria-label="Sua pergunta">
+        <button class="assistantSend" id="assistantSend" type="submit" aria-label="Enviar pergunta">↑</button>
+    </form>
+</section>
+
+
 <script>
 
 /* ===================================
@@ -1846,6 +2119,143 @@ document.querySelectorAll(".product")
     });
 
 });
+
+
+/* ===================================
+   ASSISTENTE COM BACKEND GEMINI
+=================================== */
+
+const assistantApiUrl = "";
+const assistantLauncher = document.querySelector("#assistantLauncher");
+const assistantPanel = document.querySelector("#assistantPanel");
+const assistantClose = document.querySelector("#assistantClose");
+const assistantForm = document.querySelector("#assistantForm");
+const assistantInput = document.querySelector("#assistantInput");
+const assistantMessages = document.querySelector("#assistantMessages");
+const assistantStatus = document.querySelector("#assistantStatus");
+const assistantSend = document.querySelector("#assistantSend");
+const assistantHistory = [];
+let assistantIsSending = false;
+
+function addAssistantMessage(role, text, pending = false){
+
+    const message = document.createElement("div");
+    message.className = `assistantMessage ${role}${pending ? " pending" : ""}`;
+    message.textContent = text;
+    assistantMessages.appendChild(message);
+    assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    return message;
+
+}
+
+function setAssistantOpen(isOpen){
+
+    assistantPanel.hidden = !isOpen;
+    assistantLauncher.setAttribute("aria-expanded", String(isOpen));
+
+    if(isOpen){
+        assistantInput.focus();
+    }
+
+}
+
+assistantLauncher.addEventListener("click", () => {
+    setAssistantOpen(assistantPanel.hidden);
+});
+
+assistantClose.addEventListener("click", () => {
+    setAssistantOpen(false);
+    assistantLauncher.focus();
+});
+
+document.addEventListener("keydown", event => {
+    if(event.key === "Escape" && !assistantPanel.hidden){
+        setAssistantOpen(false);
+        assistantLauncher.focus();
+    }
+});
+
+document.querySelectorAll(".assistantSuggestions button")
+.forEach(button => {
+    button.addEventListener("click", () => {
+        assistantInput.value = button.dataset.prompt;
+        assistantForm.requestSubmit();
+    });
+});
+
+assistantForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const question = assistantInput.value.trim();
+
+    if(!question || assistantIsSending){
+        return;
+    }
+
+    addAssistantMessage("user", question);
+    assistantInput.value = "";
+    assistantIsSending = true;
+    assistantInput.disabled = true;
+    assistantSend.disabled = true;
+    const pendingMessage = addAssistantMessage("assistant", "Pensando...", true);
+
+    try{
+
+        if(!assistantApiUrl){
+            throw new Error("O assistente ainda está sendo configurado. Por enquanto, a loja atende todos os dias, das 7h às 20h. O frango assado é servido aos sábados.");
+        }
+
+        const response = await fetch(assistantApiUrl, {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                messages:[...assistantHistory, {role:"user", content:question}]
+            })
+        });
+
+        if(!response.ok){
+            throw new Error("Não consegui responder agora. Tente novamente em instantes.");
+        }
+
+        const result = await response.json();
+
+        if(typeof result.reply !== "string" || !result.reply.trim()){
+            throw new Error("Não consegui responder agora. Tente novamente em instantes.");
+        }
+
+        pendingMessage.textContent = result.reply;
+        pendingMessage.classList.remove("pending");
+        assistantHistory.push(
+            {role:"user", content:question},
+            {role:"assistant", content:result.reply}
+        );
+
+        if(assistantHistory.length > 12){
+            assistantHistory.splice(0, assistantHistory.length - 12);
+        }
+
+    }catch(error){
+
+        pendingMessage.textContent = error.message;
+        pendingMessage.classList.remove("pending");
+
+    }finally{
+
+        assistantIsSending = false;
+        assistantInput.disabled = false;
+        assistantSend.disabled = false;
+        assistantInput.focus();
+
+    }
+
+});
+
+if(assistantApiUrl){
+    assistantStatus.textContent = "Online • pronto para ajudar";
+}else{
+    assistantStatus.textContent = "Conexão em configuração";
+}
 
 </script>
 
