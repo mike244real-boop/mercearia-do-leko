@@ -1193,15 +1193,20 @@ footer{
     display:none;
 }
 
+body.assistant-open #assistantLauncher{
+    visibility:hidden;
+    pointer-events:none;
+}
+
 #assistantPanel{
     position:fixed;
     right:24px;
-    bottom:114px;
+    bottom:24px;
     z-index:1001;
 
-    width:min(540px,calc(100vw - 32px));
-    height:min(740px,calc(100dvh - 138px));
-    min-height:min(440px,calc(100dvh - 138px));
+    width:min(620px,calc(100vw - 48px));
+    height:min(820px,calc(100dvh - 48px));
+    min-height:min(480px,calc(100dvh - 48px));
 
     display:flex;
     flex-direction:column;
@@ -1381,11 +1386,12 @@ footer{
     }
 
     #assistantPanel{
-        right:12px;
-        bottom:96px;
-        width:calc(100% - 24px);
-        height:min(760px,calc(100dvh - 112px));
-        min-height:min(400px,calc(100dvh - 112px));
+        right:8px;
+        bottom:8px;
+        width:calc(100% - 16px);
+        height:calc(100dvh - 16px);
+        min-height:calc(100dvh - 16px);
+        border-radius:14px;
     }
 }
 
@@ -2152,6 +2158,7 @@ function setAssistantOpen(isOpen){
 
     assistantPanel.hidden = !isOpen;
     assistantLauncher.setAttribute("aria-expanded", String(isOpen));
+    document.body.classList.toggle("assistant-open", isOpen);
 
     if(isOpen){
         assistantInput.focus();
