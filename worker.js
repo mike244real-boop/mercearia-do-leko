@@ -1,7 +1,7 @@
 const ALLOWED_ORIGIN = "https://mike244real-boop.github.io";
 const GEMINI_MODEL = "gemini-2.5-flash";
 const MAX_MESSAGE_LENGTH = 500;
-const MAX_MESSAGES = 12;
+const MAX_MESSAGES = 13;
 
 const STORE_INSTRUCTIONS = `Você é a assistente virtual da Mercearia Guarani, também chamada de Leko. Responda em português brasileiro, com simpatia e objetividade. Limite as respostas a 70 palavras.
 
