@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mercearia Guarani | Leko</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',Arial,sans-serif;
+    background:#050505;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* ==============================
+   FUNDO
+============================== */
+
+body{
+    background:
+        radial-gradient(circle at 10% 10%,rgba(255,30,0,.10),transparent 25%),
+        radial-gradient(circle at 90% 40%,rgba(255,80,0,.08),transparent 30%),
+        #050505;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+    opacity:.025;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            #fff 0px,
+            #fff 1px,
+            transparent 1px,
+            transparent 4px
+        );
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:82px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 6%;
+
+    background:rgba(5,5,5,.78);
+    backdrop-filter:blur(22px);
+
+    border-bottom:1px solid rgba(255,50,20,.25);
+
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:-1px;
+}
+
+.logoIcon{
+    width:43px;
+    height:43px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+        145deg,
+        #ff321c,
+        #9e0000
+    );
+
+    box-shadow:
+        0 0 20px rgba(255,40,20,.45),
+        inset 0 1px 2px rgba(255,255,255,.3);
+
+    font-size:22px;
+}
+
+.logo span{
+    color:#ff321c;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    color:#ccc;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#ff321c;
+}
+
+.headerRight{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.open{
+    padding:9px 16px;
+
+    border-radius:50px;
+
+    background:rgba(0,255,120,.08);
+
+    border:1px solid rgba(0,255,120,.35);
+
+    color:#6affaa;
+
+    font-size:12px;
+}
+
+.clock{
+    padding:9px 17px;
+
+    border-radius:50px;
+
+    border:1px solid rgba(255,50,20,.4);
+
+    background:rgba(255,255,255,.03);
+
+    font-size:13px;
+}
+
+/* ==============================
+   HERO
+============================== */
+
+.hero{
+    min-height:100vh;
+
+    position:relative;
+
+    display:grid;
+    grid-template-columns:48% 52%;
+
+    align-items:center;
+
+    padding:130px 6% 70px;
+
+    overflow:hidden;
+}
+
+/* luz vermelha */
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+
+    width:600px;
+    height:600px;
+
+    right:-150px;
+    top:100px;
+
+    background:radial-gradient(
+        circle,
+        rgba(255,40,10,.25),
+        transparent 65%
+    );
+
+    filter:blur(40px);
+
+    animation:pulse 5s infinite;
+}
+
+@keyframes pulse{
+
+    0%,100%{
+        transform:scale(1);
+        opacity:.7;
+    }
+
+    50%{
+        transform:scale(1.2);
+        opacity:1;
+    }
+
+}
+
+/* ==============================
+   HERO TEXTO
+============================== */
+
+.heroText{
+    position:relative;
+    z-index:5;
+}
+
+.miniTitle{
+    display:inline-flex;
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    border:1px solid rgba(255,60,30,.4);
+
+    background:rgba(255,40,20,.07);
+
+    color:#ff684f;
+
+    font-size:12px;
+
+    letter-spacing:2px;
+
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:clamp(48px,6vw,92px);
+
+    line-height:.88;
+
+    letter-spacing:-5px;
+
+    font-weight:900;
+}
+
+.hero h1 span{
+    color:#ff321c;
+
+    text-shadow:
+        0 0 15px rgba(255,40,20,.5),
+        0 0 50px rgba(255,20,0,.2);
+}
+
+.heroDescription{
+    max-width:580px;
+
+    color:#a8a8a8;
+
+    line-height:1.8;
+
+    font-size:16px;
+
+    margin:30px 0;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.button{
+    text-decoration:none;
+
+    padding:15px 25px;
+
+    border-radius:10px;
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    background:rgba(255,255,255,.04);
+
+    backdrop-filter:blur(10px);
+
+    transition:.4s;
+}
+
+.button:hover{
+    transform:translateY(-5px);
+
+    border-color:#ff321c;
+
+    box-shadow:
+        0 15px 40px rgba(255,40,20,.2);
+}
+
+.button.primary{
+    background:linear-gradient(
+        135deg,
+        #ff4329,
+        #c70000
+    );
+
+    border:none;
+
+    box-shadow:
+        0 10px 30px rgba(255,30,0,.25);
+}
+
+/* ==============================
+   HERO IMAGEM
+============================== */
+
+.heroVisual{
+    position:relative;
+
+    min-height:560px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    perspective:1000px;
+}
+
+.foodImage{
+    width:88%;
+    max-width:650px;
+
+    height:460px;
+
+    object-fit:cover;
+
+    border-radius:35px;
+
+    position:relative;
+
+    z-index:3;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.8),
+        0 0 60px rgba(255,50,20,.2);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    transform:
+        rotateY(-8deg)
+        rotateX(3deg);
+
+    transition:1s;
+}
+
+.foodImage:hover{
+    transform:
+        rotateY(0deg)
+        rotateX(0deg)
+        scale(1.02);
+}
+
+/* camada escura */
+
+.heroVisual::after{
+    content:"";
+
+    position:absolute;
+
+    width:88%;
+    max-width:650px;
+
+    height:460px;
+
+    border-radius:35px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.6),
+            transparent 50%,
+            rgba(255,30,0,.15)
+        );
+
+    z-index:4;
+
+    pointer-events:none;
+}
+
+/* ==============================
+   CARD FRANGO
+============================== */
+
+.chickenBadge{
+    position:absolute;
+
+    z-index:10;
+
+    bottom:40px;
+    left:3%;
+
+    padding:22px 25px;
+
+    min-width:250px;
+
+    border-radius:18px;
+
+    background:rgba(10,10,10,.78);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,50,20,.4);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.5),
+        0 0 30px rgba(255,30,0,.15);
+
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+}
+
+.chickenBadge small{
+    color:#999;
+}
+
+.chickenBadge h2{
+    font-size:25px;
+
+    margin:5px 0;
+}
+
+.chickenBadge strong{
+    color:#ff321c;
+}
+
+/* ==============================
+   INFO BAR
+============================== */
+
+.infoBar{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    margin:0 6%;
+
+    transform:translateY(-30px);
+
+    position:relative;
+
+    z-index:20;
+
+    border-radius:20px;
+
+    background:rgba(15,15,15,.9);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.5);
+}
+
+.info{
+    padding:25px 30px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:17px;
+
+    border-right:1px solid rgba(255,255,255,.07);
+}
+
+.info:last-child{
+    border:none;
+}
+
+.infoIcon{
+    font-size:28px;
+}
+
+.info small{
+    display:block;
+
+    color:#777;
+
+    font-size:11px;
+
+    margin-bottom:5px;
+}
+
+.info strong{
+    font-size:16px;
+}
+
+/* ==============================
+   SECTIONS
+============================== */
+
+section{
+    padding:110px 6%;
+}
+
+.sectionHeader{
+    margin-bottom:55px;
+}
+
+.sectionHeader small{
+    color:#ff321c;
+
+    letter-spacing:3px;
+
+    font-size:11px;
+}
+
+.sectionHeader h2{
+    font-size:50px;
+
+    letter-spacing:-2px;
+
+    margin-top:10px;
+}
+
+.sectionHeader h2 span{
+    color:#ff321c;
+}
+
+.sectionHeader p{
+    color:#777;
+
+    margin-top:15px;
+
+    max-width:600px;
+
+    line-height:1.7;
+}
+
+/* ==============================
+   PRODUTOS
+============================== */
+
+.products{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:20px;
+}
+
+.product{
+    position:relative;
+
+    min-height:300px;
+
+    padding:25px;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.015)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.5s;
+}
+
+.product:hover{
+    transform:
+        translateY(-12px)
+        scale(1.02);
+
+    border-color:rgba(255,50,20,.6);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.5),
+        0 0 30px rgba(255,30,0,.1);
+}
+
+.productImage{
+    width:100%;
+
+    height:170px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    margin-bottom:20px;
+
+    transition:.5s;
+}
+
+.product:hover .productImage{
+    transform:scale(1.08);
+}
+
+.product h3{
+    font-size:20px;
+
+    margin-bottom:8px;
+}
+
+.product p{
+    color:#777;
+
+    font-size:13px;
+
+    line-height:1.5;
+}
+
+.productArrow{
+    position:absolute;
+
+    right:20px;
+    bottom:20px;
+
+    width:38px;
+    height:38px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#ff321c;
+
+    transition:.3s;
+}
+
+.product:hover .productArrow{
+    transform:rotate(-45deg);
+}
+
+/* ==============================
+   PROMOÇÃO
+============================== */
+
+.promotion{
+    position:relative;
+
+    min-height:500px;
+
+    border-radius:35px;
+
+    margin:30px 6%;
+
+    padding:70px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    align-items:center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.92) 20%,
+            rgba(0,0,0,.45),
+            rgba(0,0,0,.1)
+        ),
+        url("https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=1800&q=90")
+        center/cover;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.6);
+}
+
+.promotionContent{
+    max-width:550px;
+
+    position:relative;
+
+    z-index:2;
+}
+
+.promotion small{
+    color:#ff5b43;
+
+    letter-spacing:3px;
+}
+
+.promotion h2{
+    font-size:65px;
+
+    line-height:.9;
+
+    margin:18px 0;
+
+    letter-spacing:-4px;
+}
+
+.promotion h2 span{
+    color:#ff321c;
+}
+
+.promotion p{
+    color:#ddd;
+
+    line-height:1.7;
+
+    margin-bottom:25px;
+}
+
+/* ==============================
+   SOBRE
+============================== */
+
+.about{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:70px;
+
+    align-items:center;
+}
+
+.aboutImage{
+    width:100%;
+
+    height:500px;
+
+    object-fit:cover;
+
+    border-radius:30px;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.6);
+}
+
+.aboutText p{
+    color:#888;
+
+    line-height:1.9;
+
+    margin:20px 0;
+}
+
+.owner{
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin-top:30px;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.ownerAvatar{
+    width:65px;
+    height:65px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4329,
+            #900000
+        );
+
+    font-size:28px;
+}
+
+.owner small{
+    color:#777;
+}
+
+.owner strong{
+    display:block;
+
+    font-size:20px;
+
+    margin-top:4px;
+}
+
+/* ==============================
+   HORÁRIO
+============================== */
+
+.hours{
+    text-align:center;
+
+    padding-top:60px;
+}
+
+.hoursBox{
+    max-width:850px;
+
+    margin:auto;
+
+    padding:50px;
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.06),
+            rgba(255,255,255,.015)
+        );
+
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.hoursBox h2{
+    font-size:45px;
+}
+
+.hoursBox h2 span{
+    color:#ff321c;
+}
+
+.hoursBox p{
+    color:#777;
+
+    margin-top:15px;
+}
+
+/* ==============================
+   CONTATO
+============================== */
+
+.contactGrid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:20px;
+}
+
+.contactCard{
+    padding:35px;
+
+    border-radius:20px;
+
+    background:#0b0b0b;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    transition:.4s;
+}
+
+.contactCard:hover{
+    border-color:#ff321c;
+
+    transform:translateY(-7px);
+}
+
+.contactCard .icon{
+    font-size:32px;
+
+    margin-bottom:20px;
+}
+
+.contactCard h3{
+    margin-bottom:8px;
+}
+
+.contactCard p{
+    color:#777;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer{
+    padding:45px 6%;
+
+    background:#020202;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+}
+
+.footerLogo{
+    font-weight:900;
+
+    font-size:20px;
+}
+
+.footerLogo span{
+    color:#ff321c;
+}
+
+.social{
+    display:flex;
+
+    gap:10px;
+}
+
+.social a{
+    width:42px;
+    height:42px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    border:1px solid #333;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+.social a:hover{
+    background:#ff321c;
+
+    border-color:#ff321c;
+
+    transform:translateY(-5px);
+}
+
+/* ==============================
+   SCROLL
+============================== */
+
+.reveal{
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.reveal.active{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+/* ==============================
+   PARTICULAS
+============================== */
+
+.particle{
+    position:fixed;
+
+    width:3px;
+    height:3px;
+
+    background:#ff321c;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    opacity:.4;
+
+    animation:particleMove linear infinite;
+
+    z-index:-1;
+}
+
+@keyframes particleMove{
+
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    20%{
+        opacity:.5;
+    }
+
+    80%{
+        opacity:.5;
+    }
+
+    to{
+        transform:translateY(-20vh);
+        opacity:0;
+    }
+
+}
+
+/* ==============================
+   RESPONSIVO
+============================== */
+
+@media(max-width:1000px){
+
+    nav{
+        display:none;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+    .heroVisual{
+        min-height:500px;
+    }
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:650px){
+
+    header{
+        padding:0 20px;
+    }
+
+    .clock,
+    .open{
+        display:none;
+    }
+
+    .hero{
+        padding:120px 20px 50px;
+    }
+
+    .hero h1{
+        font-size:55px;
+    }
+
+    .foodImage{
+        height:360px;
+    }
+
+    .infoBar{
+        grid-template-columns:1fr;
+
+        margin:0 20px;
+    }
+
+    .info{
+        border-right:none;
+
+        border-bottom:1px solid rgba(255,255,255,.07);
+    }
+
+    section{
+        padding:80px 20px;
+    }
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .sectionHeader h2{
+        font-size:38px;
+    }
+
+    .promotion{
+        margin:20px;
+
+        padding:40px 25px;
+
+        min-height:500px;
+    }
+
+    .promotion h2{
+        font-size:48px;
+    }
+
+    .contactGrid{
+        grid-template-columns:1fr;
+    }
+
+    .aboutImage{
+        height:350px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+
+        <div class="logoIcon">
+            🛒
+        </div>
+
+        <div>
+            MERCEARIA <span>GUARANI</span>
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="#inicio">Início</a>
+
+        <a href="#produtos">Produtos</a>
+
+        <a href="#frango">Frango assado</a>
+
+        <a href="#sobre">Sobre</a>
+
+        <a href="#contato">Contato</a>
+
+    </nav>
+
+
+    <div class="headerRight">
+
+        <div class="open">
+            ● ABERTO
+        </div>
+
+        <div class="clock">
+            07:00 — 20:00
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+    <div class="heroText">
+
+        <div class="miniTitle">
+            MERCEARIA • ALIMENTOS • BEBIDAS
+        </div>
+
+
+        <h1>
+            TUDO PARA<br>
+            SUA <span>CASA.</span>
+        </h1>
+
+
+        <p class="heroDescription">
+
+            Qualidade, variedade e praticidade
+            em um só lugar. Conheça a Mercearia
+            Guarani e encontre tudo o que precisa
+            para o seu dia.
+
+        </p>
+
+
+        <div class="buttons">
+
+            <a href="#produtos" class="button primary">
+                Explorar produtos →
+            </a>
+
+            <a href="#frango" class="button">
+                🍗 Ver promoção
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="heroVisual">
+
+        <img
+            class="foodImage"
+            src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1400&q=90"
+            alt="Frango assado">
+
+        <div class="chickenBadge">
+
+            <small>ESPECIAL DE SÁBADO</small>
+
+            <h2>
+                🍗 Frango <strong>Assado</strong>
+            </h2>
+
+            <small>
+                Feito para deixar seu sábado ainda melhor.
+            </small>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INFORMAÇÕES -->
+
+<div class="infoBar">
+
+    <div class="info">
+
+        <div class="infoIcon">
+            🕐
+        </div>
+
+        <div>
+            <small>ATENDIMENTO</small>
+
+            <strong>
+                7h às 20h
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="info">
+
+        <div class="infoIcon">
+            🍗
+        </div>
+
+        <div>
+            <small>ESPECIAL</small>
+
+            <strong>
+                Frango aos sábados
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="info">
+
+        <div class="infoIcon">
+            ⭐
+        </div>
+
+        <div>
+            <small>MERCEARIA GUARANI</small>
+
+            <strong>
+                Qualidade e variedade
+            </strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PRODUTOS -->
+
+<section id="produtos" class="reveal">
+
+    <div class="sectionHeader">
+
+        <small>NOSSOS PRODUTOS</small>
+
+        <h2>
+            Tudo que você <span>precisa.</span>
+        </h2>
+
+        <p>
+            Uma seleção completa para facilitar suas compras
+            do dia a dia.
+        </p>
+
+    </div>
+
+
+    <div class="products">
+
+
+        <div class="product">
+
+            <img
+                class="productImage"
+                src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=85"
+            >
+
+            <h3>
+                Alimentos
+            </h3>
+
+            <p>
+                Produtos para sua alimentação diária.
+            </p>
+
+            <div class="productArrow">
+                →
+            </div>
+
+        </div>
+
+
+        <div class="product">
+
+            <img
+                class="productImage"
+                src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=85"
+            >
+
+            <h3>
+                Bebidas
+            </h3>
+
+            <p>
+                Refrigerantes, sucos, águas e muito mais.
+            </p>
+
+            <div class="productArrow">
+                →
+            </div>
+
+        </div>
+
+
+        <div class="product">
+
+            <img
+                class="productImage"
+                src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=800&q=85"
+            >
+
+            <h3>
+                Higiene
+            </h3>
+
+            <p>
+                Cuidados pessoais e produtos para sua casa.
+            </p>
+
+            <div class="productArrow">
+                →
+            </div>
+
+        </div>
+
+
+        <div class="product">
+
+            <img
+                class="productImage"
+                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=85"
+            >
+
+            <h3>
+                Utilidades
+            </h3>
+
+            <p>
+                Produtos úteis para facilitar sua rotina.
+            </p>
+
+            <div class="productArrow">
+                →
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- FRANGO -->
+
+<section id="frango">
+
+    <div class="promotion">
+
+        <div class="promotionContent">
+
+            <small>
+                TODO SÁBADO
+            </small>
+
+            <h2>
+                FRANGO<br>
+                <span>ASSADO.</span>
+            </h2>
+
+            <p>
+                Aquele sabor especial para reunir a família,
+                deixar o almoço ainda melhor e aproveitar
+                o sábado.
+            </p>
+
+            <a href="#contato" class="button primary">
+                Saiba mais →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SOBRE -->
+
+<section id="sobre" class="reveal">
+
+    <div class="about">
+
+        <img
+            class="aboutImage"
+            src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1200&q=90"
+            alt="Mercado"
+        >
+
+
+        <div class="aboutText">
+
+            <div class="sectionHeader">
+
+                <small>SOBRE NÓS</small>
+
+                <h2>
+                    Uma mercearia<br>
+                    <span>para você.</span>
+                </h2>
+
+            </div>
+
+
+            <p>
+                A Mercearia Guarani foi pensada para oferecer
+                praticidade e variedade para as compras do
+                dia a dia.
+            </p>
+
+            <p>
+                Nosso objetivo é proporcionar um atendimento
+                próximo, produtos variados e uma experiência
+                simples e agradável para nossos clientes.
+            </p>
+
+
+            <div class="owner">
+
+                <div class="ownerAvatar">
+                    👨
+                </div>
+
+                <div>
+
+                    <small>
+                        PROPRIETÁRIO
+                    </small>
+
+                    <strong>
+                        Leko
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HORÁRIO -->
+
+<section class="hours reveal">
+
+    <div class="hoursBox">
+
+        <div style="font-size:45px;">
+            🕐
+        </div>
+
+        <h2>
+            Estamos esperando <span>você.</span>
+        </h2>
+
+        <p>
+            Horário de atendimento
+        </p>
+
+        <div style="
+            font-size:35px;
+            font-weight:800;
+            margin-top:15px;
+        ">
+            07:00 — 20:00
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTATO -->
+
+<section id="contato" class="reveal">
+
+    <div class="sectionHeader">
+
+        <small>FALE CONOSCO</small>
+
+        <h2>
+            Venha nos <span>visitar.</span>
+        </h2>
+
+    </div>
+
+
+    <div class="contactGrid">
+
+
+        <div class="contactCard">
+
+            <div class="icon">
+                📍
+            </div>
+
+            <h3>
+                Nossa loja
+            </h3>
+
+            <p>
+                Mercearia Guarani
+            </p>
+
+        </div>
+
+
+        <div class="contactCard">
+
+            <div class="icon">
+                🕐
+            </div>
+
+            <h3>
+                Horário
+            </h3>
+
+            <p>
+                Todos os dias<br>
+                7h às 20h
+            </p>
+
+        </div>
+
+
+        <div class="contactCard">
+
+            <div class="icon">
+                🍗
+            </div>
+
+            <h3>
+                Especial de sábado
+            </h3>
+
+            <p>
+                Frango assado
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footerLogo">
+
+        🛒 MERCEARIA <span>GUARANI</span>
+
+    </div>
+
+    <div>
+        Sempre com você.
+    </div>
+
+    <div class="social">
+
+        <a href="#">W</a>
+
+        <a href="#">I</a>
+
+        <a href="#">F</a>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* ===================================
+   ELEMENTOS SURGINDO AO ROLAR
+=================================== */
+
+const revealElements =
+document.querySelectorAll(".reveal");
+
+const observer =
+new IntersectionObserver(
+
+    entries => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add("active");
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold:.12
+    }
+
+);
+
+revealElements.forEach(element => {
+
+    observer.observe(element);
+
+});
+
+
+/* ===================================
+   PARALLAX DO HERO
+=================================== */
+
+const heroImage =
+document.querySelector(".foodImage");
+
+document.addEventListener("mousemove", event => {
+
+    const x =
+        (window.innerWidth / 2 - event.clientX) / 45;
+
+    const y =
+        (window.innerHeight / 2 - event.clientY) / 45;
+
+    heroImage.style.transform =
+        `rotateY(${-8 + x}deg)
+         rotateX(${3 + y}deg)`;
+
+});
+
+
+/* ===================================
+   PARTICULAS
+=================================== */
+
+for(let i = 0; i < 35; i++){
+
+    const particle =
+        document.createElement("div");
+
+    particle.classList.add("particle");
+
+    particle.style.left =
+        Math.random() * 100 + "%";
+
+    particle.style.animationDuration =
+        (Math.random() * 8 + 6) + "s";
+
+    particle.style.animationDelay =
+        Math.random() * 8 + "s";
+
+    particle.style.width =
+        (Math.random() * 3 + 1) + "px";
+
+    particle.style.height =
+        particle.style.width;
+
+    document.body.appendChild(particle);
+
+}
+
+
+/* ===================================
+   HORA EM TEMPO REAL
+=================================== */
+
+function atualizarHora(){
+
+    const agora = new Date();
+
+    const hora =
+        agora.getHours()
+        .toString()
+        .padStart(2,"0");
+
+    const minutos =
+        agora.getMinutes()
+        .toString()
+        .padStart(2,"0");
+
+    const elemento =
+        document.querySelector(".clock");
+
+    if(elemento){
+
+        elemento.textContent =
+            `${hora}:${minutos} • 07:00 — 20:00`;
+
+    }
+
+}
+
+atualizarHora();
+
+setInterval(atualizarHora,1000);
+
+
+/* ===================================
+   EFEITO DE PROFUNDIDADE NOS CARDS
+=================================== */
+
+document.querySelectorAll(".product")
+.forEach(card => {
+
+    card.addEventListener("mousemove", e => {
+
+        const rect =
+            card.getBoundingClientRect();
+
+        const x =
+            e.clientX - rect.left;
+
+        const y =
+            e.clientY - rect.top;
+
+        const rotateY =
+            ((x / rect.width) - .5) * 8;
+
+        const rotateX =
+            ((y / rect.height) - .5) * -8;
+
+        card.style.transform =
+            `perspective(700px)
+             rotateX(${rotateX}deg)
+             rotateY(${rotateY}deg)
+             translateY(-8px)`;
+
+    });
+
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform =
+            "translateY(0)";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
